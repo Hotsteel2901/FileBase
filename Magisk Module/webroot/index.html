@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>FileBase</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a9b3ff'/><stop offset='1' stop-color='%235d67e8'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23a)'/><path d='M10 22a6 6 0 0 1 6-6h9l5 5h18a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z' fill='%23fff' opacity='.96'/><path d='M10 30h44' stroke='%23dfe3ff' stroke-width='3'/></svg>">
+<title>FileBase — Control Panel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23141413'/><path d='M14 22a4 4 0 0 1 4-4h10l4 4h14a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z' fill='%23F4F3EF'/><circle cx='49' cy='15' r='4.5' fill='%23F05A22'/></svg>">
 <link rel="stylesheet" href="./style.css">
 <script>
-/* Apply the saved theme before first paint (follows the system by default). */
 try {
   var _t = localStorage.getItem('fb_wui_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', _t);
@@ -16,13 +15,15 @@ try {
 </script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="noise" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M6.5 9.2a1.2 1.2 0 0 1 1.2-1.2h3.1l1.4 1.4h4.1a1.2 1.2 0 0 1 1.2 1.2v5.2a1.2 1.2 0 0 1-1.2 1.2H7.7a1.2 1.2 0 0 1-1.2-1.2z" fill="currentColor"/>
+        <circle cx="17.6" cy="6.4" r="1.8" fill="var(--accent)"/>
+      </svg>
     </span>
     <span class="brand-text">
       <b>FileBase</b>
@@ -34,7 +35,9 @@ try {
     <button id="btnQuickRefresh" class="ghost icon-only" type="button" aria-label="Refresh status" title="Refresh">
       <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v6h-6"/></svg>
     </button>
-    <button id="themeBtn" class="ghost icon-only" type="button" aria-label="Light / dark theme"><span id="themeIcon"></span></button>
+    <button id="themeBtn" class="ghost icon-only" type="button" aria-label="Light / dark theme">
+      <span id="themeIcon"><svg viewBox="0 0 24 24"><path d="M20.2 13.6A8.6 8.6 0 0 1 10.4 3.8a8.6 8.6 0 1 0 9.8 9.8z"/></svg></span>
+    </button>
     <button id="langBtn" class="ghost" type="button">中文</button>
   </div>
 </header>
@@ -44,10 +47,10 @@ try {
   <!-- ═══ CONTROL ═══════════════════════════════════════════════════════ -->
   <section id="page-control" class="page">
 
-    <div id="statusCard" class="card status-card state-idle">
+    <div id="statusCard" class="panel status-card state-idle">
       <div class="status-head">
-        <span class="status-orb-wrap">
-          <span id="statusDot" class="dot dot-idle" aria-hidden="true"></span>
+        <span class="status-led-shell" aria-hidden="true">
+          <span id="statusDot" class="dot dot-idle"></span>
         </span>
         <div class="status-titles">
           <span id="statusText" class="status-text" data-i18n="statusChecking">Checking…</span>
@@ -63,11 +66,11 @@ try {
         </div>
         <div class="addr-actions">
           <button class="mini" id="btnQrAddr" type="button" title="QR Code" disabled>
-            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM17 17h3.5v3.5H17zM14 20h2"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h3.5v3.5H17zM14 20h2"/></svg>
             <span data-i18n="qrBtn">QR</span>
           </button>
           <button class="mini" id="btnCopyAddr" type="button" title="Copy" disabled>
-            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
             <span data-i18n="copy">Copy</span>
           </button>
           <button class="mini primary" id="btnOpenAddr" type="button" title="Open" disabled>
@@ -77,7 +80,6 @@ try {
         </div>
       </div>
 
-      <!-- Expandable Offline QR Code Panel -->
       <div id="qrPanel" class="qr-panel hidden">
         <div class="qr-box" id="qrSvgWrap" aria-hidden="true"></div>
         <div class="qr-meta">
@@ -88,7 +90,7 @@ try {
 
       <dl class="kv">
         <div class="kv-item">
-          <dt><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg><span data-i18n="kPid">PID</span></dt>
+          <dt><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg><span data-i18n="kPid">PID</span></dt>
           <dd id="vPid">—</dd>
         </div>
         <div class="kv-item">
@@ -106,8 +108,8 @@ try {
       </dl>
     </div>
 
-    <div class="card">
-      <div class="card-head">
+    <div class="panel">
+      <div class="panel-head">
         <h2 data-i18n="controls">Controls</h2>
       </div>
       <div class="btn-row">
@@ -116,7 +118,7 @@ try {
           <span data-i18n="startBtn">Start</span>
         </button>
         <button id="btnStop" class="btn btn-danger" type="button">
-          <svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>
           <span data-i18n="stopBtn">Stop</span>
         </button>
         <button id="btnRestart" class="btn" type="button">
@@ -126,53 +128,59 @@ try {
       </div>
 
       <div class="field">
-        <span data-i18n="logLevel">Log level</span>
-        <!-- M3 Expressive Segmented Pill Control -->
+        <div class="field-top">
+          <span class="field-label" data-i18n="logLevel">Log level</span>
+          <span id="logLevelDesc" class="seg-desc" data-i18n="lvlInfo">Info — requests + status</span>
+        </div>
         <div class="seg-group" id="logLevelSeg" role="radiogroup" aria-label="Log level">
           <button type="button" class="seg-btn is-active" data-level="info">Info</button>
           <button type="button" class="seg-btn" data-level="error">Error</button>
           <button type="button" class="seg-btn" data-level="debug">Debug</button>
           <button type="button" class="seg-btn" data-level="off">Off</button>
         </div>
-        <!-- Native select kept synced for full accessibility & script compatibility -->
         <select id="logLevelSel" class="sr-select" aria-label="Log level">
           <option value="info" data-i18n="lvlInfo">Info — requests + status</option>
           <option value="error" data-i18n="lvlError">Error — 4xx/5xx only</option>
           <option value="debug" data-i18n="lvlDebug">Debug — full details</option>
           <option value="off" data-i18n="lvlOff">Off — no logging</option>
         </select>
-        <p id="logLevelDesc" class="seg-desc" data-i18n="lvlInfo">Info — requests + status</p>
+        <p class="hint" data-i18n="logLevelHint">Saved through KernelSU's module config system; restart the server to apply.</p>
       </div>
-      <p class="hint" data-i18n="logLevelHint">Saved through KernelSU's module config system; restart the server to apply.</p>
 
-      <div class="console-header">
-        <h3 data-i18n="output">Output</h3>
-        <div class="console-tools">
-          <button class="mini" id="btnClearOutput" type="button">
-            <span data-i18n="clear">Clear</span>
-          </button>
-          <button class="mini" id="btnCopyOutput" type="button">
-            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
-            <span data-i18n="copy">Copy</span>
-          </button>
+      <div class="console-section">
+        <div class="console-header">
+          <h3 data-i18n="output">Output</h3>
+          <div class="console-tools">
+            <button class="mini" id="btnClearOutput" type="button">
+              <span data-i18n="clear">Clear</span>
+            </button>
+            <button class="mini" id="btnCopyOutput" type="button">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="copy">Copy</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <div class="console-wrap">
-        <pre id="output" class="console">—</pre>
+        <div class="console-wrap">
+          <pre id="output" class="console">—</pre>
+        </div>
       </div>
     </div>
 
-    <div id="fallbackCard" class="card fallback-card hidden">
-      <h2 data-i18n="fallbackTitle">WebUI API unavailable</h2>
+    <div id="fallbackCard" class="panel fallback-card hidden">
+      <div class="panel-head">
+        <h2 data-i18n="fallbackTitle">WebUI API unavailable</h2>
+      </div>
       <p class="hint" data-i18n="fallbackText">Open this page from the KernelSU Manager. You can still control the module from a terminal:</p>
-      <pre id="fallbackCmd" class="console"></pre>
+      <div class="console-wrap" style="margin-top:10px">
+        <pre id="fallbackCmd" class="console"></pre>
+      </div>
     </div>
   </section>
 
   <!-- ═══ LOGS ══════════════════════════════════════════════════════════ -->
   <section id="page-logs" class="page hidden">
-    <div class="card">
-      <div class="card-head">
+    <div class="panel">
+      <div class="panel-head">
         <div>
           <h2 data-i18n="logsTitle">Server logs</h2>
           <p class="hint" style="margin-top:2px" data-i18n="logsHint">Last 120 lines of logs/server.log</p>
@@ -182,10 +190,10 @@ try {
             <span data-i18n="wrapBtn">Wrap</span>
           </button>
           <button class="mini" id="btnCopyLogs" type="button">
-            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
             <span data-i18n="copy">Copy</span>
           </button>
-          <button id="btnRefreshLogs" class="btn btn-sm" type="button">
+          <button id="btnRefreshLogs" class="mini primary" type="button">
             <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v6h-6"/></svg>
             <span data-i18n="refreshBtn">Refresh</span>
           </button>
@@ -212,8 +220,10 @@ try {
 
   <!-- ═══ ABOUT ═════════════════════════════════════════════════════════ -->
   <section id="page-about" class="page hidden">
-    <div class="card">
-      <h2 data-i18n="aboutTitle">About</h2>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 data-i18n="aboutTitle">About</h2>
+      </div>
       <div id="aboutBody" class="about"></div>
     </div>
   </section>
@@ -222,26 +232,20 @@ try {
 
 <nav class="tabbar" aria-label="Sections">
   <button id="tab-control" class="tab is-active" type="button" data-page="control">
-    <span class="tab-pill">
-      <span class="tab-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12z"/></svg>
-      </span>
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12z"/></svg>
     </span>
     <span class="tab-label" data-i18n="navControl">Control</span>
   </button>
   <button id="tab-logs" class="tab" type="button" data-page="logs">
-    <span class="tab-pill">
-      <span class="tab-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>
-      </span>
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>
     </span>
     <span class="tab-label" data-i18n="navLogs">Logs</span>
   </button>
   <button id="tab-about" class="tab" type="button" data-page="about">
-    <span class="tab-pill">
-      <span class="tab-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
-      </span>
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
     </span>
     <span class="tab-label" data-i18n="navAbout">About</span>
   </button>
